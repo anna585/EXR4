@@ -1,4 +1,4 @@
-name: 'Terraform-test'
+name: 'Terraform-plan-apply'
 
 on:
   push:
