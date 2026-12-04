@@ -4,6 +4,7 @@ terraform {
       source  = "hashicorp/azurerm"
       version = "5.15.0"
     }
+
     random = {
       source  = "hashicorp/random"
       version = "3.9.1"
@@ -11,16 +12,19 @@ terraform {
   }
 
   backend "azurerm" {
-    resource_group_name = "StorageRG"
+    resource_group_name  = "StorageRG"
     storage_account_name = "taskboardstorage"
-    container_name = "taskboardstorage"
-    key = "terraform.tfstate"
-    use_azuread_auth     = true
+    container_name       = "taskboardstorage"
+    key                  = "terraform.tfstate"
+
+    use_azuread_auth = true
+    use_oidc         = true
   }
 }
 
 provider "azurerm" {
   features {}
+
   subscription_id = "bc245524-89d2-40a3-92d8-9f99c95ed793"
 }
 
@@ -44,7 +48,7 @@ resource "azurerm_service_plan" "asp" {
 
 resource "azurerm_linux_web_app" "alwa" {
   name                = "${var.azurerm_linux_web_app}-${random_integer.ri.result}"
-  resource_group_name = azurerm_service_plan.asp.name
+  resource_group_name = azurerm_resource_group.arg.name
   location            = azurerm_service_plan.asp.location
   service_plan_id     = azurerm_service_plan.asp.id
 
@@ -52,12 +56,15 @@ resource "azurerm_linux_web_app" "alwa" {
     application_stack {
       dotnet_version = "6.0"
     }
+
     always_on = false
   }
+
   connection_string {
-    name  = "DefaultConnection"
-    type  = "SQLAzure"
-    value = "Data Source=tcp:${azurerm_mssql_server.mssql.fully_qualified_domain_name},1433;Initial Catalog=${azurerm_mssql_database.database.name};User ID=${azurerm_mssql_server.mssql.administrator_login};Password=${azurerm_mssql_server.mssql.administrator_login_password};Trusted_Connection=False; MultipleActiveResultSets=True;"
+    name = "DefaultConnection"
+    type = "SQLAzure"
+
+    value = "Data Source=tcp:${azurerm_mssql_server.mssql.fully_qualified_domain_name},1433;Initial Catalog=${azurerm_mssql_database.database.name};User ID=${azurerm_mssql_server.mssql.administrator_login};Password=${azurerm_mssql_server.mssql.administrator_login_password};Trusted_Connection=False;MultipleActiveResultSets=True;"
   }
 }
 
@@ -98,4 +105,3 @@ resource "azurerm_app_service_source_control" "github" {
   repo_url = "https://github.com/anna585/Taskboard"
   branch   = "master"
 }
-
