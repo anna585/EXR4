@@ -110,10 +110,3 @@ resource "azurerm_linux_web_app" "alwa" {
     azurerm_mssql_firewall_rule.firewall_rule
   ]
 }
-
-# GitHub Source Control
-resource "azurerm_app_service_source_control" "github" {
-  app_id   = azurerm_linux_web_app.alwa.id
-  repo_url = var.repo_url
-  branch   = "master"
-}
