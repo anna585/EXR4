@@ -9,6 +9,7 @@ permissions:
   contents: read
 
 env:
+  TF_INPUT: "false"
   ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
   ARM_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
   ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
@@ -82,5 +83,5 @@ jobs:
         with:
           name: tfplan
 
-      - name: Terraform Apply
-        run: terraform apply -auto-approve tfplan
+      - name: Terraform Plan
+        run: terraform plan -input=false -out=tfplan
