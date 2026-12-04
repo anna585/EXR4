@@ -1,4 +1,4 @@
-resource_group_name     = "StorageRG"
+resource_group_name     = "TaskboardRG"
 resource_group_location = "austriaeast"
 
 app_service_name     = "task-board"
