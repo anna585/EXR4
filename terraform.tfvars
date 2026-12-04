@@ -1,4 +1,4 @@
-resource_group_name     = "TaskBoardRG"
+resource_group_name     = "StorageRG"
 resource_group_location = "austriaeast"
 app_service_name        = "task-board"
 azurerm_service_plan    = "task-board-plan"
