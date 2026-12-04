@@ -15,6 +15,7 @@ terraform {
     storage_account_name = "taskboardstorage"
     container_name = "taskboardstorage"
     key = "terraform.tfstate"
+    use_azuread_auth     = true
   }
 }
 
