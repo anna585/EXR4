@@ -1,13 +1,14 @@
 resource_group_name     = "StorageRG"
 resource_group_location = "austriaeast"
-app_service_name        = "task-board"
-azurerm_service_plan    = "task-board-plan"
+
+app_service_name    = "task-board"
+azurerm_service_plan = "task-board-plan"
+
 sql_service_name        = "task-board-sql"
 azurerm_mssql_database  = "TaskBoardDB"
-sql_admin_login         = "user01"
-sql_admin_password      = "@Aa123456789!"
-firewall_rule_name      = "TaskBoardFirewall"
-repo_URL                = "https://github.com/anna585/Taskboard"
-azurerm_resource_group  = "ContractBookRG82525"
-azurerm_mssql_server    = "contractbook-sql-server"
-azurerm_linux_web_app   = "contractbook-web-app"
+
+sql_admin_login = "user01"
+
+firewall_rule_name = "TaskBoardFirewall"
+
+repo_url = "https://github.com/anna585/EXR4"

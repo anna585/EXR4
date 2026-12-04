@@ -1,66 +1,50 @@
 variable "resource_group_name" {
-  description = "The name of the resource group"
+  description = "The name of the TaskBoard resource group"
   type        = string
-
 }
 
 variable "resource_group_location" {
-  description = "The location of the resource group"
+  description = "Azure region"
   type        = string
-
 }
 
 variable "azurerm_service_plan" {
-  description = "The name of the app service plan"
-  type        = string
-}
-
-variable "azurerm_resource_group" {
-  description = "The name of the resource group"
-  type        = string
-}
-
-variable "azurerm_mssql_server" {
-  description = "The name of the mssql server"
+  description = "The name of the App Service Plan"
   type        = string
 }
 
 variable "app_service_name" {
-  description = "The name of the app service"
+  description = "The name of the Linux Web App"
   type        = string
 }
 
 variable "sql_service_name" {
-  description = "The name of the sql service"
+  description = "The base name of the SQL Server"
   type        = string
 }
 
 variable "azurerm_mssql_database" {
-  description = "The name of the sql database"
+  description = "The name of the SQL Database"
   type        = string
 }
 
 variable "sql_admin_login" {
-  description = "The name of the sql admin"
+  description = "SQL administrator username"
   type        = string
 }
 
 variable "sql_admin_password" {
-  description = "The password of the sql admin"
+  description = "SQL administrator password"
   type        = string
+  sensitive   = true
 }
 
 variable "firewall_rule_name" {
-  description = "The name of the firewall rule"
+  description = "SQL firewall rule name"
   type        = string
 }
 
-variable "repo_URL" {
-  description = "The REPO URL"
-  type        = string
-}
-
-variable "azurerm_linux_web_app" {
-  description = "The name of the web app"
+variable "repo_url" {
+  description = "GitHub repository URL"
   type        = string
 }
