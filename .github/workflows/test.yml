@@ -5,32 +5,35 @@ on:
     branches: ["master"]
   pull_request:
 
+env:
+  TF_INPUT: "false"
+  ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+  ARM_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+  ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+  ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+  TF_VAR_sql_admin_password: ${{ secrets.TF_VAR_sql_admin_password }}
+
 jobs:
   terraform-test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout the repository
-        uses: actions/checkout@v4
+    - name: Checkout the repository
+      uses: actions/checkout@v4
 
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
-        with:
-          terraform_version: 1.17.2
+    - name: Setup Terraform
+      uses: hashicorp/setup-terraform@v1
 
-      - name: Debug Terraform Environment
-        run: |
-          pwd
-          terraform version
-          git rev-parse HEAD
-          git status
-          terraform fmt -diff -recursive
+    - name: Login to Azire CLI
+      uses: azure/login@v1
+      with:
+        creds: ${{ secrets.AZURE_CREDENTIALS }}
 
-      - name: Terraform Format
-        run: terraform fmt -check -recursive
+    - name: Terraform Init
+      run: terraform init
 
-      - name: Terraform Init
-        run: terraform init -backend=false
+    - name: Terraform Format
+      run: terraform fmt -check -recursive
 
-      - name: Terraform Validate
-        run: terraform validate
+    - name: Terraform Validate
+      run: terraform validate
